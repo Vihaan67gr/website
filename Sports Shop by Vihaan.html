@@ -1,0 +1,122 @@
+<html>
+<head>
+<title>Shopping cart</title>
+</head>
+<body>
+ <style>
+body {
+font-family: Arial, sans-serif
+text-align: center;
+background-color: aliceblue;
+}
+h1 {
+color: blue;
+}
+.item {
+background-color: #ffa07a;
+border: 2px solid #333;
+padding: 10px;
+margin: 10px;
+display: inline-block;
+}
+.cart {
+margin-top: 20px;
+padding: 10px;
+background-color: #aaf0d1;
+display: inline-block;
+border-radius: 10px;
+}
+</style>
+</head>
+<body>
+<h1>Welcome to Sports Shop ! </h1>
+<p>Click the button to add an item to the cart. </p>
+<div class="item">
+<p>
+<img src="https://tse3.mm.bing.net/th/id/OIP.pVuryYodYPhniNxlZlp_BAHaHa?cb=ucfimg2&ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3"height=100
+width=100> Basketball - ₹900</p>
+<button onclick="addToCart('Basketball',900)">Add to Cart</button>
+</div>
+
+
+
+<div class="item">
+<p>
+<img src="https://tse1.mm.bing.net/th/id/OIP.bYZSO4d7oCxevapIz1uG-AHaHa?cb=ucfimg2&ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3"height=100
+width=100> Football - ₹100</p>
+<button onclick="addToCart('Football ',1000)">Add to Cart</button>
+</div>
+
+
+
+<div class="item">
+<p>
+<img src="https://tse4.mm.bing.net/th/id/OIP.l_b_9IHKraegnbzmX7rdXAHaF-?cb=ucfimg2&ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3"height=100
+width=100> MRF cricket kit - ₹7000</p>
+<button onclick="addToCart('cricket kit',7000)">Add to Cart</button>
+</div>
+
+
+
+<div class="item">
+<p>
+<img src="https://tse2.mm.bing.net/th/id/OIP.Mknbo3IJfREnB97Bec_2uQHaHk?cb=ucfimg2&ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3"height=100
+width=100> volleyball - ₹10000</p>
+<button onclick="addToCart('volleyball',1000)">Add to Cart</button>
+</div>
+
+
+<div class="item">
+<p>
+<img src="https://tse4.mm.bing.net/th/id/OIP.NmtrgvrgcHaTGwl6LQvgsQAAAA?cb=ucfimg2&ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3"height=100
+width=100> badminton racket - ₹5000</p>
+<button onclick="addToCart('badminton racket',5000)">Add to Cart</button>
+</div>
+
+<div class="item">
+<p>
+<img src="https://tse1.mm.bing.net/th/id/OIP.7A7UljZ3cQaZET1S7L6KXwHaHw?cb=ucfimg2&ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3"height=100
+width=100> carrom board - ₹3000</p>
+<button onclick="addToCart('carrom board',3000)">Add to Cart</button>
+</div>
+
+<div class="item">
+<p>
+<img src="https://tse1.mm.bing.net/th/id/OIP.2fp12SpCiFmAXafEnN2qkgHaE5?cb=ucfimg2&ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3"height=100
+width=100> chess board - ₹1000</p>
+<button onclick="addToCart('chess board',1000)">Add to Cart</button>
+</div>
+
+<div class="item">
+<p>
+<img src="https://www.dazn.com/en-GB/news/american-football/nfl-rules-objectives-explained-americanfootball-gridiron-scoring-touchdown-interception-downs-offense-defense-teams/15irpm1m3p2r16z4rrmij1uit"height=100
+width=100> American football - ₹3000</p>
+<button onclick="addToCart('American football',3000)">Add to Cart</button>
+</div>
+
+<div class="cart">
+<h3>Shopping Cart</h3>
+<p id="cartList">Cart is empty</p>
+<h3>Total: ₹<span
+id="totalAmount">0</span></h3>
+</div>
+
+<script>
+let totalAmount = 0;
+function addToCart(item, price) {
+let cart = document.getElementByld("cartList");
+let total =
+document.getElementByld("totalAmount");
+// Update cart items
+if (cart.innerHTML === "Cart is empty") {
+cart.innerHTML = item;
+} else {
+cart.innerHTML +=", " + item;
+}
+// Update total amount
+totalAmount += price;
+total.innerHTML = totalAmount;
+
+</script>
+</body>
+</html>

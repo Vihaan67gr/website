@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Simple Shopping Cart</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    :root {
+      --bg: #f7f7fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --accent: #2563eb;
+      --accent2: #10b981;
+      --danger: #ef4444;
+      --border: #e5e7eb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+      color: var(--text); background: var(--bg);
+    }
+    header {
+      position: sticky; top: 0; background: var(--card); border-bottom: 1px solid var(--border);
+      padding: 16px; z-index: 10;
+    }
+    header .brand { font-weight: 700; letter-spacing: 0.2px; }
+    .container { max-width: 1000px; margin: 24px auto; padding: 0 16px; }
+    .grid { display: grid; grid-template-columns: 1fr 360px; gap: 24px; }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+
+    /* Product list */
+    .products {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px;
+    }
+    .product {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .product img {
+      width: 100%; height: 140px; object-fit: cover; border-radius: 10px; background: #eef2ff;
+    }
+    .product .name { font-weight: 600; }
+    .price { color: var(--muted); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .btn:hover { background: #f3f4f6; }
+    .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn.primary:hover { filter: brightness(0.95); }
+
+    /* Cart */
+    .cart {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px;
+      position: sticky; top: 84px;
+    }
+    .cart h2 { margin: 0 0 12px; }
+    .cart-empty { color: var(--muted); font-style: italic; }
+    .cart-items { display: flex; flex-direction: column; gap: 12px; margin-bottom: 12px; }
+    .cart-item {
+      display: grid; grid-template-columns: 64px 1fr auto; gap: 12px; align-items: center;
+      border-bottom: 1px dashed var(--border); padding-bottom: 12px;
+    }
+    .cart-item:last-child { border-bottom: 0; padding-bottom: 0; }
+    .cart-item img { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; background: #eef2ff; }
+    .cart-item .title { font-weight: 600; margin-bottom: 4px; }
+    .qty-controls { display: inline-flex; align-items: center; gap: 8px; }
+    .qty-btn {
+      width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--card); cursor: pointer;
+    }
+    .qty { min-width: 24px; text-align: center; }
+    .remove { color: var(--danger); background: transparent; border: none; cursor: pointer; }
+    .summary {
+      border-top: 1px solid var(--border); padding-top: 12px; display: grid; gap: 8px;
+    }
+    .row { display: flex; justify-content: space-between; align-items: center; }
+    .total { font-weight: 700; }
+    .code { display: flex; gap: 8px; }
+    input[type="text"] {
+      width: 100%; padding: 9px 10px; border-radius: 10px; border: 1px solid var(--border);
+      background: #fff;
+    }
+    .checkout { margin-top: 8px; width: 100%; }
+    .notice { font-size: 12px; color: var(--muted); }
+
+    footer { text-align: center; color: var(--muted); padding: 24px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">FreshMart</div>
+  </header>
+
+  <main class="container">
+    <div class="grid">
+      <!-- Products -->
+      <section aria-label="Products">
+        <h2>Shop products</h2>
+        <div class="products" id="productList">
+          <!-- Products are injected by JS -->
+        </div>
+      </section>
+
+      <!-- Cart -->
+      <aside class="cart" aria-label="Shopping cart">
+        <h2>Your cart</h2>
+        <div id="cartItems" class="cart-items"></div>
+        <div id="cartEmpty" class="cart-empty">Your cart is empty.</div>
+
+        <div class="summary">
+          <div class="row"><span>Subtotal</span><span id="subtotal">₹0.00</span></div>
+          <div class="row"><span>Discount</span><span id="discount">₹0.00</span></div>
+          <div class="row total"><span>Total</span><span id="total">₹0.00</span></div>
+
+          <div class="code" aria-label="Apply promo code">
+            <input type="text" id="promoCode" placeholder="Enter promo code (SAVE10)" />
+            <button class="btn" id="applyCode">Apply</button>
+          </div>
+
+          <button class="btn primary checkout" id="checkoutBtn">Checkout</button>
+          <div class="notice">Demo only — no payment will be processed.</div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>© FreshMart • Demo shopping cart</footer>
+
+  <script>
+    // Demo product data (INR prices)
+    const products = [
+      { id: "mango", name: "Mango (500g)", price: 99, image: "https://picsum.photos/seed/mango/300/200" },
+      { id: "broccoli", name: "Broccoli (1 head)", price: 75, image: "https://picsum.photos/seed/broccoli/300/200" },
+      { id: "milk", name: "Milk (1L)", price: 65, image: "https://picsum.photos/seed/milk/300/200" },
+      { id: "bread", name: "Whole-grain bread", price: 110, image: "https://picsum.photos/seed/bread/300/200" },
+      { id: "almonds", name: "Almonds (250g)", price: 180, image: "https://picsum.photos/seed/almonds/300/200" },
+      { id: "eggs", name: "Eggs (12 pcs)", price: 95, image: "https://picsum.photos/seed/eggs/300/200" },
+    ];
+
+    // Cart state (persisted)
+    const CART_KEY = "freshmart_cart_v1";
+    let cart = loadCart();
+
+    function loadCart() {
+      try {
+        const raw = localStorage.getItem(CART_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch {
+        return {};
+      }
+    }
+    function saveCart() {
+      localStorage.setItem(CART_KEY, JSON.stringify(cart));
+    }
+
+    // Render products
+    function renderProducts() {
+      const list = document.getElementById("productList");
+      list.innerHTML = "";
+      products.forEach(p => {
+        const el = document.createElement("article");
+        el.className = "product";
+        el.innerHTML = `
+          <img src="${p.image}" alt="${p.name}" loading="lazy" />
+          <div class="name">${p.name}</div>
+          <div class="price">₹${p.price.toFixed(2)}</div>
+          <button class="btn primary" data-id="${p.id}">Add to cart</button>
+        `;
+        el.querySelector("button").addEventListener("click", () => addToCart(p.id));
+        list.appendChild(el);
+      });
+    }
+
+    // Cart operations
+    function addToCart(id) {
+      cart[id] = cart[id] ? { ...cart[id], qty: cart[id].qty + 1 } : { id, qty: 1 };
+      saveCart();
+      renderCart();
+    }
+    function updateQty(id, delta) {
+      if (!cart[id]) return;
+      cart[id].qty += delta;
+      if (cart[id].qty <= 0) delete cart[id];
+      saveCart();
+      renderCart();
+    }
+    function removeItem(id) {
+      delete cart[id];
+      saveCart();
+      renderCart();
+    }
+
+    // Pricing
+    function calcTotals() {
+      let subtotal = 0;
+      for (const id in cart) {
+        const p = products.find(x => x.id === id);
+        if (!p) continue;
+        subtotal += p.price * cart[id].qty;
+      }
+      const discount = currentDiscount(subtotal);
+      const total = Math.max(subtotal - discount, 0);
+      return { subtotal, discount, total };
+    }
+
+    // Simple promo logic: SAVE10 = 10% off up to ₹200
+    function currentDiscount(subtotal) {
+      const code = (window.activeCode || "").toUpperCase();
+      if (code === "SAVE10") {
+        return Math.min(subtotal * 0.10, 200);
+      }
+      return 0;
+    }
+
+    // Render cart UI
+    function renderCart() {
+      const container = document.getElementById("cartItems");
+      const empty = document.getElementById("cartEmpty");
+      container.innerHTML = "";
+
+      const ids = Object.keys(cart);
+      empty.style.display = ids.length ? "none" : "block";
+
+      ids.forEach(id => {
+        const p = products.find(x => x.id === id);
+        const qty = cart[id].qty;
+        const line = document.createElement("div");
+        line.className = "cart-item";
+        line.innerHTML = `
+          <img src="${p.image}" alt="${p.name}" />
+          <div>
+            <div class="title">${p.name}</div>
+            <div class="price">₹${p.price.toFixed(2)} each</div>
+            <div class="qty-controls" aria-label="Quantity controls">
+              <button class="qty-btn" aria-label="Decrease" data-id="${id}" data-delta="-1">−</button>
+              <span class="qty" aria-live="polite">${qty}</span>
+              <button class="qty-btn" aria-label="Increase" data-id="${id}" data-delta="1">+</button>
+              <button class="remove" data-id="${id}" aria-label="Remove">Remove</button>
+            </div>
+          </div>
+          <div class="line-total">₹${(p.price * qty).toFixed(2)}</div>
+        `;
+        // Bind controls
+        line.querySelectorAll(".qty-btn").forEach(btn => {
+          btn.addEventListener("click", (e) => {
+            const id = e.currentTarget.getAttribute("data-id");
+            const delta = Number(e.currentTarget.getAttribute("data-delta"));
+            updateQty(id, delta);
+          });
+        });
+        line.querySelector(".remove").addEventListener("click", (e) => removeItem(e.currentTarget.getAttribute("data-id")));
+        container.appendChild(line);
+      });
+
+      const { subtotal, discount, total } = calcTotals();
+      document.getElementById("subtotal").textContent = `₹${subtotal.toFixed(2)}`;
+      document.getElementById("discount").textContent = `₹${discount.toFixed(2)}`;
+      document.getElementById("total").textContent = `₹${total.toFixed(2)}`;
+    }
+
+    // Promo code
+    document.getElementById("applyCode").addEventListener("click", () => {
+      const input = document.getElementById("promoCode");
+      window.activeCode = input.value.trim();
+      renderCart();
+    });
+
+    // Checkout (demo)
+    document.getElementById("checkoutBtn").addEventListener("click", () => {
+      const { total } = calcTotals();
+      if (total <= 0) {
+        alert("Your cart is empty.");
+        return;
+      }
+      alert(`Checkout complete! Total charged: ₹${total.toFixed(2)} (demo)`);
+      cart = {};
+      saveCart();
+      window.activeCode = "";
+      document.getElementById("promoCode").value = "";
+      renderCart();
+    });
+
+    // Init
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html>

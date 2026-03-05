@@ -1,0 +1,74 @@
+<! DOCTYPE html>
+
+<html>
+
+<head>
+
+<title>Light ON / OFF Bulb</title>
+
+<style>
+
+Body {
+
+Text-align: center;
+
+Font-family: Arial;
+
+Background-color: #f2f2f2;
+
+}
+
+Width: 200px;
+
+Margin: 20px;
+
+}
+
+Button {
+
+Padding: 10px 20px;
+
+Font-size: 16px;
+
+Margin: 10px;
+
+Cursor: pointer;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2> 💡Light ON / OFF Bulb</h2>
+
+<img id="bulb"
+src=https://img.freepik.com/free-vector/realistic-light-bulb-with-electricity_23-2149129410.jpg?w=2000>
+<br>
+
+<button onclick="turnOn()">ON</button>
+
+<button onclick="turnOff()">OFF</button>
+
+<script>
+
+Function turnOn() {
+
+Document.getElementByld("bulb").src =https://img.freepik.com/premium-psd/light-bulb-isolated-transparent-background-3d-rendering-illustration_494250-59422.jpg?w=2000>
+
+}
+
+Function turnOff() {
+
+Document.getElementByld("bulb").src =https://img.freepik.com/premium-psd/light-bulb-isolated-transparent-background-3d-rendering-illustration_494250-59422.jpg?w=2000
+
+}
+
+</script>
+</body>
+</html>
+
+
+

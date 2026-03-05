@@ -1,0 +1,391 @@
+<all in one ai tool>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>All-in-One AI Tool</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #111827;
+      --accent: #22d3ee;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --border: #1f2937;
+      --success: #10b981;
+      --warning: #f59e0b;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+      background: radial-gradient(1200px 600px at 20% -10%, #0b1220 0%, var(--bg) 60%);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      padding: 32px 24px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(34,211,238,0.08), transparent 60%);
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.8rem;
+      letter-spacing: 0.3px;
+    }
+    header p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      max-width: 70ch;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      grid-column: span 12;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    }
+
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 1.25rem;
+    }
+    .card p {
+      margin: 0 0 16px;
+      color: var(--muted);
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    textarea, input[type="text"], input[type="file"] {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0b1220;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    textarea { min-height: 140px; resize: vertical; }
+
+    textarea:focus, input:focus {
+      border-color: rgba(34,211,238,0.6);
+      box-shadow: 0 0 0 3px rgba(34,211,238,0.15);
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, #0b1220, #0e1626);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.05s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    button:hover {
+      border-color: rgba(34,211,238,0.5);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+    }
+    button:active { transform: translateY(1px); }
+
+    .btn-primary {
+      border-color: rgba(34,211,238,0.6);
+      background: linear-gradient(180deg, rgba(34,211,238,0.18), rgba(34,211,238,0.08));
+      color: #eaffff;
+    }
+
+    .output {
+      margin-top: 14px;
+      padding: 12px;
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      background: rgba(255,255,255,0.02);
+      min-height: 80px;
+      white-space: pre-wrap;
+    }
+
+    .hint {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      color: #052026;
+      background: var(--accent);
+      padding: 4px 8px;
+      border-radius: 999px;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>All-in-One AI Tool <span class="badge">Demo</span></h1>
+    <p>Lightweight, single-file mockup for text generation, image prompts, and data analysis. Replace the placeholder functions with real API calls when ready.</p>
+  </header>
+
+  <main class="container">
+    <!-- Text Generation -->
+    <section class="card" id="text-gen">
+      <h2>Text generation</h2>
+      <p>Enter a prompt and generate sample output. This uses a placeholder function to simulate a response.</p>
+
+      <div class="row">
+        <div>
+          <label for="textPrompt">Prompt</label>
+          <textarea id="textPrompt" placeholder="e.g., Write a friendly product description for a reusable water bottle."></textarea>
+
+          <div class="actions">
+            <button class="btn-primary" id="btnGenerateText">Generate text</button>
+            <button id="btnClearText">Clear</button>
+          </div>
+
+          <div class="hint">Tip: Swap <code>mockGenerateText()</code> with your model’s API call.</div>
+        </div>
+
+        <div>
+          <label>Output</label>
+          <div class="output" id="textOutput">Your generated text will appear here.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Image Generation -->
+    <section class="card" id="image-gen">
+      <h2>Image generation</h2>
+      <p>Provide a descriptive prompt to simulate an image request. The demo returns a placeholder card.</p>
+
+      <div class="row">
+        <div>
+          <label for="imagePrompt">Image prompt</label>
+          <input type="text" id="imagePrompt" placeholder="e.g., A cozy reading nook with warm lighting, watercolor style." />
+
+          <div class="actions">
+            <button class="btn-primary" id="btnGenerateImage">Generate image</button>
+            <button id="btnClearImage">Clear</button>
+          </div>
+
+          <div class="hint">Tip: Replace <code>mockGenerateImage()</code> with your image API and render the result.</div>
+        </div>
+
+        <div>
+          <label>Preview</label>
+          <div class="output" id="imageOutput">
+            No image yet—your preview card will appear here.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Data Analysis -->
+    <section class="card" id="data-analysis">
+      <h2>Data analysis</h2>
+      <p>Upload a CSV file to run a simple mock analysis—row count, column names, and sample stats.</p>
+
+      <div class="row">
+        <div>
+          <label for="dataFile">Upload CSV</label>
+          <input type="file" id="dataFile" accept=".csv" />
+
+          <div class="actions">
+            <button class="btn-primary" id="btnAnalyze">Analyze data</button>
+            <button id="btnClearData">Clear</button>
+          </div>
+
+          <div class="hint">Tip: Replace <code>mockAnalyzeData()</code> with your backend or WebAssembly pipeline.</div>
+        </div>
+
+        <div>
+          <label>Results</label>
+          <div class="output" id="dataOutput">Analysis results will appear here.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // -----------------------------
+    // Utilities
+    // -----------------------------
+    const setOutput = (el, content) => { el.textContent = content; };
+    const delay = (ms) => new Promise(res => setTimeout(res, ms));
+
+    // -----------------------------
+    // Mock: Text Generation
+    // -----------------------------
+    async function mockGenerateText(prompt) {
+      if (!prompt || !prompt.trim()) return "Please enter a prompt.";
+      await delay(600);
+      const variants = [
+        "Here’s a concise, friendly take:\n\n" +
+        "Meet your new everyday companion—a reusable bottle that keeps drinks cold for 24 hours and hot for 12. Built from durable stainless steel, it’s lightweight, leak-proof, and easy to clean. Hydration, handled.",
+        "Quick draft:\n\n" +
+        "This bottle blends form and function with double-wall insulation, a soft-touch finish, and a twist-lock cap. It’s the one you’ll actually remember to bring.",
+        "Marketing-style blurb:\n\n" +
+        "Sip sustainably. Our bottle delivers temperature control, a comfortable grip, and a minimalist look that fits any bag or desk."
+      ];
+      // Simple deterministic pick based on prompt length
+      const idx = Math.min(variants.length - 1, Math.floor(prompt.length / 80));
+      return variants[idx];
+    }
+
+    // -----------------------------
+    // Mock: Image Generation
+    // -----------------------------
+    async function mockGenerateImage(prompt) {
+      if (!prompt || !prompt.trim()) return { ok: false, message: "Please enter an image prompt." };
+      await delay(700);
+      // Return a simple HTML card representing an image result
+      const id = Math.random().toString(36).slice(2, 8).toUpperCase();
+      const card = `
+        <div style="
+          display:flex; gap:12px; align-items:center;
+          border:1px solid #1f2937; border-radius:12px; padding:12px;
+          background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+        ">
+          <div style="
+            width:96px; height:72px; border-radius:8px;
+            background: conic-gradient(from 180deg at 50% 50%, #22d3ee, #10b981, #f59e0b, #ef4444, #22d3ee);
+            filter: saturate(0.9) brightness(0.9);
+          "></div>
+          <div>
+            <div style="font-weight:600;">Generated preview #${id}</div>
+            <div style="color:#9ca3af; font-size:0.9rem;">${prompt}</div>
+          </div>
+        </div>
+      `;
+      return { ok: true, html: card };
+    }
+
+    // -----------------------------
+    // Mock: Data Analysis (CSV)
+    // -----------------------------
+    async function mockAnalyzeData(file) {
+      if (!file) return "Please select a CSV file.";
+      await delay(500);
+      const text = await file.text();
+      const lines = text.split(/\r?\n/).filter(Boolean);
+      if (lines.length === 0) return "The file appears to be empty.";
+
+      const headers = lines[0].split(",");
+      const rows = lines.slice(1).map(line => line.split(","));
+
+      // Simple stats: count, sample, numeric column means
+      const count = rows.length;
+      const sample = rows[0] || [];
+      const numericMeans = headers.map((h, i) => {
+        const nums = rows
+          .map(r => parseFloat(r[i]))
+          .filter(v => Number.isFinite(v));
+        const mean = nums.length
+          ? (nums.reduce((a, b) => a + b, 0) / nums.length).toFixed(3)
+          : "n/a";
+        return { column: h, mean };
+      });
+
+      const report = [
+        `Rows: ${count}`,
+        `Columns: ${headers.length}`,
+        `Headers: ${headers.join(", ")}`,
+        `Sample row: ${sample.join(", ")}`,
+        `Numeric means:`,
+        ...numericMeans.map(m => `  - ${m.column}: ${m.mean}`)
+      ].join("\n");
+
+      return report;
+    }
+
+    // -----------------------------
+    // Wiring: Text Generation
+    // -----------------------------
+    const textPromptEl = document.getElementById("textPrompt");
+    const textOutputEl = document.getElementById("textOutput");
+    document.getElementById("btnGenerateText").addEventListener("click", async () => {
+      setOutput(textOutputEl, "Generating...");
+      const result = await mockGenerateText(textPromptEl.value);
+      setOutput(textOutputEl, result);
+    });
+    document.getElementById("btnClearText").addEventListener("click", () => {
+      textPromptEl.value = "";
+      setOutput(textOutputEl, "Your generated text will appear here.");
+    });
+
+    // -----------------------------
+    // Wiring: Image Generation
+    // -----------------------------
+    const imagePromptEl = document.getElementById("imagePrompt");
+    const imageOutputEl = document.getElementById("imageOutput");
+    document.getElementById("btnGenerateImage").addEventListener("click", async () => {
+      imageOutputEl.textContent = "Generating preview...";
+      const res = await mockGenerateImage(imagePromptEl.value);
+      if (!res.ok) {
+        imageOutputEl.textContent = res.message;
+      } else {
+        imageOutputEl.innerHTML = res.html;
+      }
+    });
+    document.getElementById("btnClearImage").addEventListener("click", () => {
+      imagePromptEl.value = "";
+      imageOutputEl.textContent = "No image yet—your preview card will appear here.";
+    });
+
+    // -----------------------------
+    // Wiring: Data Analysis
+    // -----------------------------
+    const dataFileEl = document.getElementById("dataFile");
+    const dataOutputEl = document.getElementById("dataOutput");
+    document.getElementById("btnAnalyze").addEventListener("click", async () => {
+      dataOutputEl.textContent = "Analyzing...";
+      const file = dataFileEl.files?.[0];
+      const report = await mockAnalyzeData(file);
+      setOutput(dataOutputEl, report);
+    });
+    document.getElementById("btnClearData").addEventListener("click", () => {
+      dataFileEl.value = "";
+      setOutput(dataOutputEl, "Analysis results will appear here.");
+    });
+  </script>
+</body>
+</html>

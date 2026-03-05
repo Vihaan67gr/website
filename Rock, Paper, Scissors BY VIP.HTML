@@ -1,0 +1,80 @@
+chtml lang-"e">
+hend>
+<meta charset-"UTF-8">
+<title> Rock, Paper, Scissorse/title>
+<style>
+ody {
+font family: Arial, sans-serif
+text-align! center,
+margin-top: 5opx;
+background-color: #fffand; /* Light yellow (Lemon Chiffon) "/
+utton {
+padding: 10px 20px;
+margin: 1opx;
+font-size: 1opx;
+cursor: pointe;
+border: none;
+border- radius: 5px;
+color: wchite;
+
+utton:nth-child(z) {
+background-color: #ff6347; /* Tomato red for Rock "/
+
+uttoninth-chld(3) {
+background-color: #geb371; /* Medin sea green for Paper "/
+
+utton:nth-clald(4) {
+background-color: #1e90ff; /* Dodgar blue for Scissors "/
+
+Fresult{
+margin-top: 20px;
+font size: 18px;
+font-weight: bold;
+
+button {
+padding! 10px 20px;
+margin: 10px;
+font-sire: 16px;
+cusor: pointer,
+
+#result {
+margin-top: 20px;
+font-size: 18px;
+font weight: bold;
+
+</style>
+t/hønd>
+body>
+chu>Rock, Paper, Scissors</h>
+cbutton onelick-"playGame(rock)">Rocks/button>
+<button onelick-"playGame( paper)"> Paper</button>
+cbutton onclick-"playGame('scissors')">Scissors</button>
+
+<hz>Scoreboard</hz>
+<pid-"score">Wins: o | Losses: o | Draus: o</p|
+
+let drmrs - o;
+
+function playGame(userChoice) {
+const choicss - ["rock", "paper", "scissors'];
+const computerChoice - choices|Math,floor(Math.random() " choices.lengthJ;
+Let result;
+if (userChoice --- computerChoice) {
+result = "It's a drase!";
+drars++;
+}else if(
+(userChoice -=. "rock" && computerChoice --- "scissors") ||
+(userChoice --. "paper" && computerChoice --- "rock') ||
+(use Choice --- "scissors" && computerChoice --- "paper")
+result - "Youwin!";
+wins++;
+}else{
+result = "You lose!";
+losses++;
+
+document.getElementByld("result ).innerTert-
+"You chose S(userChoice), Computer chose $(computerChoice). #(resutt)";
+domsnent.getElementByld("score ).inneText -
+'Wins: S(wins) | Losses: 8(losses) | Draus: 8(draus)';
+</script>
+/body> </html>

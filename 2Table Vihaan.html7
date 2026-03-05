@@ -1,0 +1,36 @@
+<html>
+<head>
+<title>table with 4 rows and 3 columns
+</title>
+</head>
+<body> 
+<table border="2" bgcolor="cyan">
+<tr>
+<th>Sr.No.</th>
+<th>Name</th>
+<th>Email id</th>
+<th>phone no.</th>
+</tr>
+<tr>
+<td>1</td>
+<td>Janay</td>
+<td>22 july</td>
+<td>Janay456@gmail.com</td>
+<td>22673</td>
+</tr>
+<td>2</td>
+<td>Veeom</td>
+<td>31 July</td>
+<td>Veeom169@gmail.com</td>
+<td>69691</td>
+</td>
+</tr>
+<tr>
+<td>3</td>
+<td> Mahin</td>
+<td>22 April</td>
+<td>Mahin269@gmail.com</td>
+<td>69692</td>
+</tr>
+</body>
+</html>
